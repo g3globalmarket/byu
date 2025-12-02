@@ -237,20 +237,6 @@ const MyRequestsPage = () => {
                 ? new Date(request.shippingSubmittedAt)
                 : null;
 
-              // Calculate progress label
-              let progressLabel: string;
-              if (request.status === "paid") {
-                progressLabel = "입금 완료";
-              } else if (!isApproved) {
-                progressLabel = "검수/승인 대기";
-              } else if (!hasBankInfo) {
-                progressLabel = "입금정보 제출 대기";
-              } else if (!hasShippingInfo) {
-                progressLabel = "기기 발송 대기";
-              } else {
-                progressLabel = "입금 대기";
-              }
-
               // Calculate if form is dirty (has changes compared to original)
               const isDirty =
                 (edit.bankName ?? "") !== (request.bankName ?? "") ||

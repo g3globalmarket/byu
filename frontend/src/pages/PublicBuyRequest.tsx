@@ -507,15 +507,29 @@ const PublicBuyRequest = () => {
         </div>
       </section>
 
-      {/* MAIN CONTENT IN CARDS */}
+      {/* MAIN CONTENT WITH STEP SIDEBAR */}
       <main className="pb-main">
-        {/* Step indicator */}
-        <div className="pb-step-indicator">
-          <span className="pb-step-indicator-current">1</span>
-          <span className="pb-step-indicator-label">기기 선택</span>
-          <span className="pb-step-indicator-divider">·</span>
-          <span className="pb-step-indicator-next">2. 정보 입력</span>
-        </div>
+        <div className="pb-page-layout">
+          {/* Left: Step navigation */}
+          <aside className="pb-steps-sidebar">
+            <div className="pb-step pb-step--active">
+              <div className="pb-step-number">1</div>
+              <div className="pb-step-content">
+                <div className="pb-step-title">기기 선택</div>
+                <div className="pb-step-desc">판매할 기기를 선택하세요</div>
+              </div>
+            </div>
+            <div className="pb-step">
+              <div className="pb-step-number">2</div>
+              <div className="pb-step-content">
+                <div className="pb-step-title">정보 입력</div>
+                <div className="pb-step-desc">고객 및 기기 정보 입력</div>
+              </div>
+            </div>
+          </aside>
+
+          {/* Right: Main content */}
+          <div className="pb-content-area">
 
         {/* DEVICE SELECTION SECTION */}
         <section className="pb-card pb-device-card-section">
@@ -823,6 +837,8 @@ const PublicBuyRequest = () => {
             </div>
           </div>
         )}
+          </div>
+        </div>
       </main>
     </div>
   );

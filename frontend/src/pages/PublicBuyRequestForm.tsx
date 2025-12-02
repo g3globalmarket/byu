@@ -276,14 +276,27 @@ const PublicBuyRequestForm = () => {
   return (
     <div className="pb-sell-form-page pb-form-page-compact">
       <main className="pb-main">
-        {/* Step indicator */}
-        <div className="pb-step-indicator">
-          <span className="pb-step-indicator-current">2</span>
-          <span className="pb-step-indicator-label">정보 입력</span>
-          <span className="pb-step-indicator-divider">·</span>
-          <span className="pb-step-indicator-next">1. 기기 선택</span>
-        </div>
+        <div className="pb-page-layout">
+          {/* Left: Step navigation */}
+          <aside className="pb-steps-sidebar">
+            <div className="pb-step">
+              <div className="pb-step-number">1</div>
+              <div className="pb-step-content">
+                <div className="pb-step-title">기기 선택</div>
+                <div className="pb-step-desc">판매할 기기를 선택하세요</div>
+              </div>
+            </div>
+            <div className="pb-step pb-step--active">
+              <div className="pb-step-number">2</div>
+              <div className="pb-step-content">
+                <div className="pb-step-title">정보 입력</div>
+                <div className="pb-step-desc">고객 및 기기 정보 입력</div>
+              </div>
+            </div>
+          </aside>
 
+          {/* Right: Form content */}
+          <div className="pb-content-area">
         <section className="pb-form-layout">
           <form onSubmit={handleSubmit} className="buy-request-form">
             {/* Top: Two-column layout */}
@@ -551,6 +564,8 @@ const PublicBuyRequestForm = () => {
             </div>
           </form>
         </section>
+          </div>
+        </div>
       </main>
     </div>
   );
